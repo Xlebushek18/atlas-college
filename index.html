@@ -263,7 +263,7 @@ function illustration(){
 }
 function auth(register=false,message=''){
  root.innerHTML=`<section class="login"><aside>${brand}<h1>Интерактивные<br>планы этажей</h1>${illustration()}<strong>Севастопольский проспект, 11А</strong></aside>
- <article><form id="auth"><h2>${register?'Регистрация':'Вход в систему'}</h2><p>${message||(register?'Доступ к планам откроет администратор.':'Войдите, чтобы открыть планы этажей.')}</p>
+ <article><form id="auth"><h2>${register?'Регистрация':'Вход в систему'}</h2><p>${message||(register?'После регистрации администратор проверит заявку. Письмо не требуется.':'Войдите, чтобы открыть планы этажей.')}</p>
  ${register?field('name','Имя и фамилия','','text','autocomplete="name"'):''}
  ${field('email','Электронная почта','','email','placeholder="name@company.ru" autocomplete="username"')}
  ${field('password','Пароль','','password','minlength="10" maxlength="200" placeholder="Минимум 10 символов" autocomplete="'+(register?'new':'current')+'-password"')}
@@ -462,8 +462,7 @@ document.onsubmit=async e=>{
  if(f.id==='auth'){
   const reg=!!f.elements.name
   await post('auth/'+(reg?'register':'login'),b)
-  if(reg)auth(false,'Проверьте почту и подтвердите адрес по ссылке в письме. Затем дождитесь одобрения администратора.')
-  else await start()
+  await start()
  }else if(f.id==='floor'){
   const saved=await api('floors'+(key?'/'+key:''),key?'PATCH':'POST',b)
   modal.close();await load(saved.id)
